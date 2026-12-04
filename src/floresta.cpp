@@ -45,7 +45,7 @@ bool simular_floresta(
         for (int col = 0; col < MAX_COLUNAS; col++) {
             // se não for fogo, ir pro proximo
             if (atual[lin][col] != 'F') continue;
-
+            // contador de arvores queimadas (não é usado) Int contador = 0; 
             /*
             (i,  j) = item atual (o do meio)
 
@@ -63,9 +63,14 @@ bool simular_floresta(
                     if (verif_pos(atual, lin + i, col + j)) {
                         prox[lin + i][col + j] = 'F';
                         mudou = true;
+                       /* if (verif_pos(atual, lin + i, col + j)) {
+                            prox[lin + i][col + j] = 'F';
+                            contador++;
+                            cout << "contador: " << contador << endl;
+                            mudou = true; (funcao de contar arvores queimadas, mas não é usada)*/
+                        }
                     }
                 }
-            }
 
             prox[lin][col] = '.';
         }
