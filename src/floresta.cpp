@@ -1,10 +1,21 @@
 #include <iostream>
 #include <fstream>
+// #include <random>
 
 #define MAX_LINHAS  10
 #define MAX_COLUNAS 10
 
 using namespace std;
+
+struct Floresta {
+    char atual[MAX_LINHAS][MAX_COLUNAS];
+    char prox[MAX_LINHAS][MAX_COLUNAS];
+    int arv_inicial;
+    int arv_queimadas;
+    int max_turnos;
+    int turnos;
+    bool mudou;
+};
 
 void copiar_floresta(
     char origem[MAX_LINHAS][MAX_COLUNAS], 
@@ -16,6 +27,19 @@ void copiar_floresta(
         }
     } 
 }
+
+
+int contar_arv(char floresta[MAX_LINHAS][MAX_COLUNAS]) {
+    int num = 0;
+
+    for (int lin = 0; lin < MAX_LINHAS; lin++) 
+        for (int col = 0; col < MAX_COLUNAS; col++)
+            if (floresta[lin][col] == 'T')
+                num++;
+
+    return num;
+}
+
 
 bool verif_pos(char floresta[MAX_LINHAS][MAX_COLUNAS], int lin, int col) {
     return lin >= 0 && lin < MAX_LINHAS &&
@@ -33,19 +57,17 @@ void apagar_fogo(char floresta[MAX_LINHAS][MAX_COLUNAS]) {
     }
 }
 
-bool simular_floresta(
-    char atual[MAX_LINHAS][MAX_COLUNAS], 
-    char prox[MAX_LINHAS][MAX_COLUNAS]
-) {
-    copiar_floresta(atual, prox);
+Floresta simular_floresta(Floresta f) {
+    copiar_floresta(f.atual, f.prox);
 
-    bool mudou = false;
+    f.mudou = false;
+    f.turnos++;
 
     for (int lin = 0; lin < MAX_LINHAS; lin++) {    
         for (int col = 0; col < MAX_COLUNAS; col++) {
             // se não for fogo, ir pro proximo
-            if (atual[lin][col] != 'F') continue;
-            // contador de arvores queimadas (não é usado) Int contador = 0; 
+            if (f.atual[lin][col] != 'F') continue;
+
             /*
             (i,  j) = item atual (o do meio)
 
@@ -53,32 +75,30 @@ bool simular_floresta(
             (i  , j-1)  (i,   j) (i  , j+1)
             (i+1, j-1)  (i+1, j) (i+1, j+1)
 
-            os if's verificam cada posicao da tabela acima
+            o for verifica cada posicao da tabela acima, 
+            menos a do meio (o proprio fogo)
             */
 
             for (int i = -1; i <= 1; i++) {
                 for (int j = -1; j <= 1; j++) {
-                    if (i == 0 && j == 0) continue;
+                    if (i == 0 && j == 0) continue; // não checar o proprio fogo
 
-                    if (verif_pos(atual, lin + i, col + j)) {
-                        prox[lin + i][col + j] = 'F';
-                        mudou = true;
-                       /* if (verif_pos(atual, lin + i, col + j)) {
-                            prox[lin + i][col + j] = 'F';
-                            contador++;
-                            cout << "contador: " << contador << endl;
-                            mudou = true; (funcao de contar arvores queimadas, mas não é usada)*/
+                    if (verif_pos(f.atual, lin + i, col + j)) {
+                        if (rand() % 101 < 75) { // 75% de chance de queimar
+                            f.prox[lin + i][col + j] = 'F'; // queima a árvore
+                            f.mudou = true;
                         }
                     }
                 }
+            }
 
-            prox[lin][col] = '.';
+            f.prox[lin][col] = '.'; // substitui o fogo por terreno
         }
     }
 
-    copiar_floresta(prox, atual);
+    copiar_floresta(f.prox, f.atual);
     
-    return mudou;
+    return f;
 }
 
 void printar_floresta(char floresta[MAX_LINHAS][MAX_COLUNAS]) {
