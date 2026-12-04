@@ -10,6 +10,7 @@ using namespace std;
 struct Floresta {
     char atual[MAX_LINHAS][MAX_COLUNAS];
     char prox[MAX_LINHAS][MAX_COLUNAS];
+    int arv_atual;
     int arv_inicial;
     int arv_queimadas;
     int max_turnos;
@@ -120,44 +121,66 @@ bool ler_arquivo(string nome_arquivo, char matriz[MAX_LINHAS][MAX_COLUNAS]) {
     ifstream arquivo(nome_arquivo);
 
     if (!arquivo.is_open()) {
-        cout << "Não foi possível abrir o arquivo \"" 
+        cout << "Nao foi possível abrir o arquivo \""
              << nome_arquivo << "\"." << endl;
         return false;
     }
 
-    
     string linha;
     int num_linhas = 0;
 
     while (getline(arquivo, linha)) {
 
         if (num_linhas >= MAX_LINHAS) {
-            cout << "Máximo de linhas excedido. Máximo: "
-                << MAX_LINHAS << "; Arquivo: "
-                << num_linhas << endl;
+            cout << "Maximo de linhas excedido. Maximo: "
+                 << MAX_LINHAS << endl;
             return false;
         }
 
-        if ((int)linha.size() > MAX_COLUNAS) {
-            cout << "Máximo de colunas excedido. Máximo: "
-                << MAX_COLUNAS << "; Arquivo: "
-                << linha.size() << endl;
-            return false;
+        int col = 0;
+
+        // percorre a linha ignorando espaços e tabulações
+        for (int i = 0; i < (int)linha.size(); i++) {
+            char c = linha[i];
+
+            if (isspace(c)) continue;
+
+            // só aceita os caracteres usados na floresta
+            if (c != 'T' && c != 'F' && c != '.' && c != 'A') {
+                cout << "caractere invalido encontrado: "
+                     << c << endl;
+                return false;
+            }
+
+            if (col >= MAX_COLUNAS) {
+                cout << "Maximo de colunas excedido. Maximo: "
+                     << MAX_COLUNAS << endl;
+                return false;
+            }
+
+            matriz[num_linhas][col] = c;
+            col++;
         }
 
-        int i;
+        // ignora linhas vazias
+        if (col == 0) continue;
 
-        for (i = 0; i < (int)linha.size(); i++) {
-            matriz[num_linhas][i] = linha[i];
-        }
-
-        for (; i < MAX_COLUNAS; i++) {
+        // completa o restante da linha com terreno vazio
+        for (int i = col; i < MAX_COLUNAS; i++) {
             matriz[num_linhas][i] = '.';
         }
 
         num_linhas++;
     }
 
+    // verifica se o arquivo tem algum dado
+    if (num_linhas == 0) {
+        cout << "O arquivo está vazio ou não possui dados validos."
+             << endl;
+        return false;
+    }
+
+    // completa as linhas que sobraram
     for (int i = num_linhas; i < MAX_LINHAS; i++) {
         preenche_linha(matriz[i], '.');
     }

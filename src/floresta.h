@@ -9,6 +9,7 @@
 struct Floresta {
     char atual[MAX_LINHAS][MAX_COLUNAS];
     char prox[MAX_LINHAS][MAX_COLUNAS];
+    int arv_atual;
     int arv_inicial;
     int arv_queimadas;
     int max_turnos;

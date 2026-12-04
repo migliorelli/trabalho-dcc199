@@ -47,12 +47,25 @@ int main() {
     limpar_tela();
     printar_floresta(f.atual);
     
-    f.arv_queimadas = f.arv_inicial - contar_arv(f.atual);
+    f.arv_atual = contar_arv(f.atual);
+    f.arv_queimadas = f.arv_inicial - f.arv_atual;
+
+    double percentual_preservadas = 0.0;
+    double percentual_queimadas = 0.0;
+    if (f.arv_inicial > 0) {
+        percentual_preservadas =
+            (double)f.arv_atual * 100.0 / f.arv_inicial;
+
+        percentual_queimadas =
+            (double)f.arv_queimadas * 100.0 / f.arv_inicial;
+    }
     
     cout << fixed << setprecision(2);
     cout << endl << "O jogo acabou em " << f.turnos << " turnos.";
     cout << endl << "Houve " << f.arv_queimadas << " arvores queimadas de " << f.arv_inicial << " arvores ";
-    cout << "(" << f.arv_queimadas * 100 / f.arv_inicial << "%)." << endl;
+    cout << "(" << percentual_queimadas << "%).";
+    cout << endl << "Houve " << f.arv_atual << " arvores preservadas de " << f.arv_inicial << " arvores ";
+    cout << "(" << percentual_preservadas << "%).";
 
     return 0;
 }
