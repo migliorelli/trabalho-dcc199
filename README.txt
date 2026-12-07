@@ -155,9 +155,9 @@ Resultado observado:
 
 . . . . T T A A T T 
 . . . . T A A T T T 
-. . . . A A T T T T 
+T . . . A A T T T T 
 . . . . A T T . . . 
-T T T A A T T . . . 
+T T T A A T T . . T 
 T T A A . . . . . . 
 T A A . . . . . . . 
 A A . . . . . . . . 
@@ -165,8 +165,8 @@ A . . . . . . . . .
 . . . . . . . . . . 
 
 O jogo acabou em 7 turnos.
-Houve 40 arvores queimadas de 62 arvores (64.52%).
-Houve 22 arvores preservadas de 62 arvores (35.48%).
+Houve 38 arvores queimadas de 62 arvores (61.29%).
+Houve 24 arvores preservadas de 62 arvores (38.71%).
 
 TESTE 2 - SITUAÇÃO EXCEPCIONAL
 
@@ -215,7 +215,7 @@ Verificação:
 . . . . . . . . . . 
 . . . . . . . . . . 
 
-O jogo acabou em 11 turnos.
+O jogo acabou em 14 turnos.
 Houve 99 arvores queimadas de 99 arvores (100.00%).
 Houve 0 arvores preservadas de 99 arvores (0.00%).
 

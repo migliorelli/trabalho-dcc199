@@ -1,0 +1,10 @@
+T T T . T T A A T T
+T F T . T A A T T T
+T T T . A A T T T T
+. . . . A T T . . .
+T T T A A T T . T T
+T T A A . . . . T T
+T A A . T T T T T T
+A A . . T T T F T T
+A . T T T T T T T T
+. T T T T T T T T T
