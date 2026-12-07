@@ -62,7 +62,6 @@ Floresta simular_floresta(Floresta f) {
     copiar_floresta(f.atual, f.prox);
 
     f.mudou = false;
-    f.turnos++;
 
     for (int lin = 0; lin < MAX_LINHAS; lin++) {    
         for (int col = 0; col < MAX_COLUNAS; col++) {
@@ -97,6 +96,7 @@ Floresta simular_floresta(Floresta f) {
         }
     }
 
+    if (f.mudou) f.turnos++;
     copiar_floresta(f.prox, f.atual);
     
     return f;

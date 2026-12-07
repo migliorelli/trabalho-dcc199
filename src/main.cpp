@@ -34,7 +34,7 @@ int main() {
         limpar_tela();
         
         cout << "Jogo da floresta." << endl;
-        cout << "Turno: " << f.turnos << endl << endl;
+        cout << "Turno: " << f.turnos + 1 << endl << endl;
         printar_floresta(f.atual);
         cout << endl << endl;
         
