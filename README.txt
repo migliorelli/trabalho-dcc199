@@ -49,7 +49,7 @@ diretório do arquivo binário floresta/floresta.exe
 - Propagação do fogo considerando as oito posições vizinhas de cada célula, incluindo diagonais.
 - Utilização de duas matrizes, uma para a floresta atual e outra para a próxima geração, 
     garantindo que as alterações de uma rodada não interfiram nos cálculos da mesma rodada.
-- Probabilidade de 75% de propagação do fogo para cada árvore vizinha.
+- Probabilidade de 50% de propagação do fogo para cada árvore vizinha.
 - Transformação das árvores em chamas em terreno vazio na rodada seguinte.
 - Impedimento da propagação do fogo através de áreas protegidas por água.
 - Exibição da floresta atualizada a cada rodada.
@@ -117,7 +117,7 @@ T T T T T T T T T T
 
 - A dimensão máxima da floresta é fixa em 10x10.
 - O número máximo de rodadas é definido como 20.
-- A probabilidade de propagação do fogo é fixa em 75%.
+- A probabilidade de propagação do fogo é fixa em 50%.
 - A simulação utiliza números aleatórios inicializados no início da execução.
 - A execução não possui interação com o usuário durante a simulação.
 - O arquivo de entrada deve respeitar o limite de dimensões da matriz.
