@@ -33,13 +33,14 @@ int main() {
 
         limpar_tela();
         
-        cout << "Jogo da floresta." << endl << endl;
+        cout << "Jogo da floresta." << endl;
+        cout << "Turno: " << f.turnos << endl << endl;
         printar_floresta(f.atual);
         cout << endl << endl;
-
+        
         f = simular_floresta(f);
         if (!f.mudou) break;        
-
+        
         system("sleep 1");
     }
     
