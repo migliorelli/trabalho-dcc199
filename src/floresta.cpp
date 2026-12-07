@@ -85,7 +85,7 @@ Floresta simular_floresta(Floresta f) {
                     if (i == 0 && j == 0) continue; // não checar o proprio fogo
 
                     if (verif_pos(f.atual, lin + i, col + j)) {
-                        if (rand() % 101 < 75) { // 75% de chance de queimar
+                        if (rand() % 100 < 50) { // 50% de chance de queimar
                             f.prox[lin + i][col + j] = 'F'; // queima a árvore
                             f.mudou = true;
                         }
